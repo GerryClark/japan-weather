@@ -1,21 +1,20 @@
-# japan-weather
+# Trip weather report
 
-Cropped AccuWeather screenshots for each stop of the Japan trip (Oct 21 – Nov 5, 2026),
-published as one mobile-friendly page.
+Cropped AccuWeather screenshots for each stop of a trip, published as one
+mobile-friendly page that updates itself every morning.
 
-**Page:** https://gerryclark.github.io/japan-weather/ (after the one-time setup below)
-
-**New here? Read [START.md](START.md)**: daily use, and how to set it up for another trip.
+**New here? Read [START.md](START.md)**: daily use, and how to set it up for a trip.
 
 Trip stops, dates, time zone and run time live in `config/trip.yaml`. Everything
-else reads from there.
+else reads from there. The repo ships with no trip configured; runs do nothing
+until stops are added. See [CHANGELOG.md](CHANGELOG.md) for versions.
 
 ## One-time setup (GitHub website)
 
-1. Merge this branch into `main`.
-2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-3. Run the workflow once by hand (see below) and check the page.
-4. The daily schedule starts by itself once the workflow is on `main`.
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+   The page address is shown there (`https://<user>.github.io/<repo>/`).
+2. Make sure the **Weather report** workflow is enabled (Actions tab).
+3. Configure a trip (START.md), run the workflow once by hand and check the page.
 
 GitHub Pages is free only for public repos. The repo and page hold only city
 names, dates and weather.
@@ -28,14 +27,10 @@ A run takes a few minutes; then reload the page.
 
 ## Schedule
 
-Once a day, in the morning (after the branch is merged into `main`):
-
-| JST | US Pacific, until Oct 31 (PDT) | US Pacific, from Nov 1 (PST) |
-|---|---|---|
-| 05:30 | 1:30 PM, the previous day | 12:30 PM, the previous day |
-
-GitHub can start scheduled runs 5–30 minutes late. Runs after `end_date` (Nov 5 JST)
-exit right away without doing anything.
+Once a day at `run_at` (trip local time) from `config/trip.yaml`. GitHub schedules
+are in UTC, so the workflow's `cron:` line must be updated for each trip:
+`python -m src.plan --cron` prints it. GitHub can start scheduled runs 5–30 minutes
+late. Runs with no trip configured, or after `end_date`, exit right away.
 
 ## What the page shows
 
@@ -60,10 +55,12 @@ pip install -r requirements.txt
 python -m playwright install chromium
 python -m src.plan          # check config/trip.yaml, show what will be attempted
 python -m src.plan --cron   # UTC schedule line for run_at
-python -m src.find_location "Kyoto, Japan"
+python -m src.find_location "Lisbon, Portugal"
 python -m src.capture       # writes site/img/... and site/manifest.json
 python -m src.build_page    # writes site/index.html
 python -m pytest            # date math + selector tests against tests/fixtures/
+# If Playwright says its browser build is missing, point the tests at any Chromium:
+#   CHROMIUM_PATH=/path/to/chrome python -m pytest
 ```
 
 ## Layout

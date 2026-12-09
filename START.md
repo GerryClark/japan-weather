@@ -2,11 +2,12 @@
 
 ## Every day on the trip
 
-**Open the page:** https://gerryclark.github.io/japan-weather/
-(Bookmark it or add it to your phone's home screen.)
+**Open the page:** `https://<your-github-username>.github.io/<repo-name>/`
+(the exact address is under Settings → Pages). Bookmark it or add it to your
+phone's home screen.
 
-It updates by itself every morning at 05:30 local trip time. The top of the page
-shows when it last updated, in trip time and US Pacific time.
+It updates by itself every morning at the `run_at` time (local trip time). The
+top of the page shows when it last updated, in trip time and your home time.
 
 - Tap a city in the row of buttons to jump to it.
 - Each city has a **10-day overview**, then a **Day** (06:00–17:59) and
@@ -22,7 +23,7 @@ shows when it last updated, in trip time and US Pacific time.
 
 ## Update it right now
 
-GitHub app → **japan-weather** → **Actions** → **Weather report** →
+GitHub app → this repo → **Actions** → **Weather report** →
 **Run workflow** → **Run workflow**. Wait about 2 minutes, then reload the page.
 
 ## If something looks wrong
@@ -37,7 +38,7 @@ The runs stop by themselves after the trip's last day.
 
 ---
 
-## Setting it up for a new trip
+## Setting it up for a trip
 
 Everything about the trip lives in one file: `config/trip.yaml`. The easiest way
 is to give Claude Code your cities and dates and ask it to set up the new trip.
@@ -84,7 +85,12 @@ To do it yourself (the commands need the repo set up on a computer, see
    Paste the printed `- cron:` line into `.github/workflows/weather.yml` under
    `schedule:` (GitHub schedules use UTC; this converts it for you).
 
-4. **Commit to `main`**, then run it once by hand (Actions → Weather report →
-   Run workflow) and check the page.
+4. **Commit to `main`**. If the workflow was turned off after the last trip,
+   turn it back on: Actions → Weather report → "…" menu → **Enable workflow**.
+   Then run it once by hand (Actions → Weather report → Run workflow) and
+   check the page.
+
+After the trip, runs stop doing anything by themselves. To switch the workflow
+off completely: Actions → Weather report → "…" menu → **Disable workflow**.
 
 The page address stays the same unless you rename the repository.

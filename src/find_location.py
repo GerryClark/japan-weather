@@ -1,7 +1,7 @@
 """Find the AccuWeather city page (`accuweather_url`) for a place.
 
 Usage:
-    python -m src.find_location "Kyoto, Japan"
+    python -m src.find_location "Lisbon, Portugal"
     python -m src.find_location "Trastevere, Rome" --max 8
 
 Searches AccuWeather, follows each result to its real city page and prints the
@@ -31,7 +31,7 @@ def canonical(url: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("query", help='e.g. "Kyoto, Japan" or "Shinjuku, Tokyo"')
+    ap.add_argument("query", help='e.g. "Lisbon, Portugal" or "Trastevere, Rome"')
     ap.add_argument("--max", type=int, default=6, help="how many results to resolve")
     args = ap.parse_args()
 

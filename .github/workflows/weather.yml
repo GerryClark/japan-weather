@@ -4,8 +4,9 @@ on:
   # Manual run: GitHub website or mobile app → Actions → "Weather report" → Run workflow.
   workflow_dispatch:
 
-  # Once a day at `run_at` in config/trip.yaml (05:30 Asia/Tokyo = 20:30 UTC).
-  # Cron is UTC: after changing run_at/timezone, paste `python -m src.plan --cron`.
+  # Once a day at `run_at` in config/trip.yaml. Cron is UTC: for each trip,
+  # replace the line below with the one `python -m src.plan --cron` prints.
+  # With no trip configured (or after end_date) runs exit without doing anything.
   # Only runs from the default branch (main).
   schedule:
     - cron: "30 20 * * *"

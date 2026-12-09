@@ -1,11 +1,13 @@
-# Japan trip, Oct 21 – Nov 5, 2026 (2 adults)
+# Trip weather report: the trip's stops and dates.
+# This is the only file to edit for a new trip (see START.md).
+#
 # Only cities and dates live here. Do NOT add booking numbers, seat numbers,
-# hotel phone numbers or other itinerary details: this repo and its published
-# page may be visible to others.
+# hotel names or phone numbers or other itinerary details: this repo and its
+# published page may be visible to others.
 
-title: "Japan Trip Weather"         # page heading
+title: "Trip Weather"               # page heading, e.g. "Portugal Trip Weather"
 
-timezone: Asia/Tokyo                # the trip's local time zone (IANA name)
+timezone: UTC                       # the trip's local time zone (IANA name), e.g. Europe/Lisbon
 home_timezone: America/Los_Angeles  # second clock in "Last updated" (optional)
 
 # Daily run time, in the trip's local time. GitHub schedules are in UTC: after
@@ -20,44 +22,21 @@ night_hours: { start: "18:00", end: "05:59" }   # wraps past midnight
 
 # Stop the scheduled run automatically after this date (trip time zone).
 # Optional: defaults to the last location's end date.
-end_date: 2026-11-05
+# end_date: 2027-05-20
 
-# Travel days appear under BOTH locations (departure and arrival).
+# One entry per stop, in trip order. Travel days go under BOTH stops
+# (departure and arrival).
 # accuweather_url: the verified AccuWeather city page, e.g.
-# https://www.accuweather.com/en/jp/<city-slug>/<location-key>/weather-forecast/<location-key>
-# Find it with: python -m src.find_location "Kyoto, Japan"   (never guess keys)
-locations:
-  - id: tokyo-ueno
-    label: "Tokyo – Ueno"
-    search: "Taito, Tokyo, Japan"
-    accuweather_url: "https://www.accuweather.com/en/jp/ueno/2409626/weather-forecast/2409626"
-    start: 2026-10-21
-    end:   2026-10-25
-
-  - id: hakone
-    label: "Hakone-Yumoto"
-    search: "Hakone, Kanagawa, Japan"
-    accuweather_url: "https://www.accuweather.com/en/jp/yumoto/1505043/weather-forecast/1505043"
-    start: 2026-10-25
-    end:   2026-10-27
-
-  - id: kanazawa
-    label: "Kanazawa"
-    search: "Kanazawa, Ishikawa, Japan"
-    accuweather_url: "https://www.accuweather.com/en/jp/hirosaka/2378663/weather-forecast/2378663"
-    start: 2026-10-27
-    end:   2026-10-30
-
-  - id: osaka-namba
-    label: "Osaka – Namba"
-    search: "Naniwa, Osaka, Japan"
-    accuweather_url: "https://www.accuweather.com/en/jp/naniwa-ku/219631/weather-forecast/219631"
-    start: 2026-10-30
-    end:   2026-11-03
-
-  - id: tokyo-ginza
-    label: "Tokyo – Ginza"
-    search: "Chuo, Tokyo, Japan"
-    accuweather_url: "https://www.accuweather.com/en/jp/ginza/1511475/weather-forecast/1511475"
-    start: 2026-11-03
-    end:   2026-11-05
+# https://www.accuweather.com/en/<country>/<city-slug>/<location-key>/weather-forecast/<location-key>
+# Find it with: python -m src.find_location "Lisbon, Portugal"   (never guess keys)
+#
+# Example:
+#   - id: lisbon                  # lowercase letters, digits, dashes
+#     label: "Lisbon"             # shown on the page
+#     search: "Lisbon, Portugal"  # what you searched for (a note to yourself)
+#     accuweather_url: "<paste from find_location>"
+#     start: 2027-05-10
+#     end:   2027-05-14
+#
+# No trip is configured yet; until stops are added here, runs do nothing.
+locations: []

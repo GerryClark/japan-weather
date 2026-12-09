@@ -125,7 +125,7 @@ def validate_config(config: dict) -> list[str]:
     from src.accuweather import parse_location_url  # no browser needed
 
     errors = []
-    for key in ("timezone", "day_hours", "night_hours", "locations"):
+    for key in ("timezone", "day_hours", "night_hours"):
         if not config.get(key):
             errors.append(f"missing `{key}`")
     for key in ("timezone", "home_timezone"):
@@ -193,10 +193,19 @@ def build_plan(config: dict, now: datetime | None = None) -> Plan:
             lp.parts.append(HourlyPart(lp.id, d, "day", make_window(d, config["day_hours"], tz)))
             lp.parts.append(HourlyPart(lp.id, d, "night", make_window(d, config["night_hours"], tz)))
         locations.append(lp)
-    end_date = _as_date(config["end_date"]) if config.get("end_date") else max(lp.dates[-1] for lp in locations)
+    if config.get("end_date"):
+        end_date = _as_date(config["end_date"])
+    elif locations:
+        end_date = max(lp.dates[-1] for lp in locations)
+    else:
+        end_date = date.min  # no trip configured: never active
     home = config.get("home_timezone")
     return Plan(tz=tz, now=now, end_date=end_date, locations=locations,
                 title=config.get("title") or "Trip Weather", home_tz=ZoneInfo(home) if home else None)
+
+
+NO_TRIP_MESSAGE = ("No trip configured yet: add stops under `locations:` in config/trip.yaml "
+                   "(see START.md). Nothing to do.")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -210,6 +219,10 @@ def main(argv: list[str] | None = None) -> int:
     if errors:
         print("config/trip.yaml has problems:\n  - " + "\n  - ".join(errors))
         return 1
+    no_trip = not config.get("locations")
+    if no_trip and not args.check_active:
+        print(NO_TRIP_MESSAGE)
+        return 0
     if args.cron:
         start = min(_as_date(l["start"]) for l in config["locations"])
         end = max(_as_date(l["end"]) for l in config["locations"])
@@ -226,7 +239,9 @@ def main(argv: list[str] | None = None) -> int:
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 f.write(line + "\n")
-        if not plan.active:
+        if no_trip:
+            print(NO_TRIP_MESSAGE)
+        elif not plan.active:
             print(f"Today ({plan.now.date()}) is after end_date ({plan.end_date}); nothing to do.")
         return 0
     print(f"now: {plan.now:%Y-%m-%d %H:%M %Z}  active: {plan.active}")
