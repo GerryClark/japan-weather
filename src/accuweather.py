@@ -56,8 +56,8 @@ _MD = re.compile(r"(\d{1,2})/(\d{1,2})")
 
 @dataclass(frozen=True)
 class LocationUrls:
-    base: str  # e.g. https://www.accuweather.com/en/jp/ueno
-    key: str  # e.g. 2409626
+    base: str  # e.g. https://www.accuweather.com/en/pt/lisbon
+    key: str  # AccuWeather location key (the number/id in the URL)
 
     @property
     def daily(self) -> str:

@@ -398,6 +398,9 @@ def capture_location(ctx, lp: LocationPlan, plan: Plan, prev: dict) -> dict:
 
 def main() -> int:
     plan = build_plan(load_config())
+    if not plan.locations:
+        print("No trip configured in config/trip.yaml; nothing to capture.")
+        return 0
     if not plan.active:
         print(f"Today ({plan.now.date()}) is after end_date ({plan.end_date}); nothing to capture.")
         return 0
